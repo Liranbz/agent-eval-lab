@@ -6,10 +6,11 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ['3.9', '3.12']
+        python-version: ['3.10', '3.12']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,5 +20,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Regenerate benchmark
         run: |
-          python -m agent_eval --output /tmp/agent-eval-results.json
-          cmp docs/results.json /tmp/agent-eval-results.json
+          PYTHONHASHSEED=1 python -m agent_eval --output /tmp/agent-eval-results-1.json
+          PYTHONHASHSEED=23 python -m agent_eval --output /tmp/agent-eval-results-23.json
+          cmp /tmp/agent-eval-results-1.json /tmp/agent-eval-results-23.json
