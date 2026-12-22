@@ -23,3 +23,13 @@ jobs:
           PYTHONHASHSEED=1 python -m agent_eval --output /tmp/agent-eval-results-1.json
           PYTHONHASHSEED=23 python -m agent_eval --output /tmp/agent-eval-results-23.json
           cmp /tmp/agent-eval-results-1.json /tmp/agent-eval-results-23.json
+      - name: Reproduce paired execution benchmark
+        run: |
+          PYTHONHASHSEED=1 python -m agent_eval.experiment --output /tmp/runtime-1.json
+          PYTHONHASHSEED=23 python -m agent_eval.experiment --output /tmp/runtime-23.json
+          cmp /tmp/runtime-1.json /tmp/runtime-23.json
+          cmp docs/runtime/results.json /tmp/runtime-1.json
+      - name: Check dashboard JavaScript
+        run: |
+          node --check docs/runtime/app.js
+          node tests/test_dashboard.js

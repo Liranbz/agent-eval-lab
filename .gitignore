@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .env
 .DS_Store
+
+# Optional live report stays local by default
+/runtime-results.json
